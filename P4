@@ -1,0 +1,3 @@
+In `src/app/components/iib-loader/iib-loader.component.ts` around lines 360–430, inspect how the Purpose Remarks column value (`hasPurposeRemark`) is read from each Excel row.
+
+Update ONLY that key lookup so it reads both `'Purpose Remarks'` and `'Purpose_Remarks'` (matching trimmed/normalized header keys, the same way `regVal` reads `Vehicle Registration No`), while keeping the existing `'Purpose_Remarks is required.'` error message, dropdown rules, and all other files untouched.
