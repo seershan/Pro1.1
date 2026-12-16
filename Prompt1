@@ -1,0 +1,14 @@
+@workspace Set up a temporary local development bypass for Keycloak authentication (since no backend or SIT Keycloak credentials are available locally) and ensure `IibExcelValidatorService` is wired into the IIB upload UI.
+
+### 1. Local Keycloak Bypass (Development Environment Only)
+Inspect `src/environments/environment.ts`, `src/app/init/keycloak-init.factory.ts`, `src/app/guard/auth.guard.ts`, `src/app/app.component.ts`, and `src/app/services/userDeatilsService.service.ts`:
+- In `src/environments/environment.ts` only, set the Keycloak enabled flag to `false` (do not modify `sit2`, `uat`, `preprod`, or `prod` environment files).
+- In `src/app/guard/auth.guard.ts`, return `true` immediately when Keycloak is disabled in `environment`.
+- In `src/app/app.component.ts`, when Keycloak is disabled in `environment`, bypass Keycloak login/token lookup and populate `userDeatilsService` (and `GetTokenUser` / `DataService` if required by the shell) with fallback local dev values (user code, role, branch, and MDT roles) so the header, sidebar/navigation, and dashboard pages render cleanly on `http://localhost:4200`.
+
+### 2. Wire `IibExcelValidatorService` Into the Upload Component
+- Check if `src/app/services/iib-excel-validator.service.ts` is already injected into the component handling the IIB Excel upload (`<input type="file">` or `<p-fileUpload>`).
+- If not yet wired up:
+  - Validate the selected `.xls` / `.xlsx` file with `await this.iibValidator.validateFile(file)` on file selection.
+  - When `result.isValid` is `false`, store `result.errors`, block any HTTP upload call, reset `input.value = ''` so the user can fix and re-select the same file, and render a PrimeNG `<p-table>` below the uploader showing **Row** (`err.row`), **Column** (`err.colLetter` + `err.columnName`), **Cell Value** (`err.value`), and **Error** (`err.message`).
+  - When `result.isValid` is `true`, clear any previous errors and allow the existing upload flow to proceed.
