@@ -1,0 +1,10 @@
+@workspace Inspect `src/app/components/iib-loader/iib-loader.component.ts` and `src/app/services/iib-loader-apiservice.service.ts` to find the existing Excel validation logic (where `"Purpose_Remarks is required."` and `"Either \"Registration number\" or \"Chassis number (VIN)\" is required."` are checked).
+
+Update ONLY that existing validation logic without creating any new files, services, components, or routes, and WITHOUT modifying any `.html` or `.css` files:
+
+1. Enforce that `Vehicle Registration No` is compulsory and must be strictly more than 5 characters (`trimmedValue.length > 5`):
+   - If `Vehicle Registration No` is empty, report a required error for that row.
+   - If `Vehicle Registration No` is non-empty and `trimmedValue.length <= 5`, report a validation error (e.g., `"Vehicle Registration No" must be more than 5 characters.`).
+   - Update any existing `"Either \"Registration number\" or \"Chassis number (VIN)\" is required."` check if it conflicts with `Vehicle Registration No` being compulsory on every row.
+2. Format and group the new error message using the exact same row-grouping and error-formatting mechanism already used by `"Purpose_Remarks is required."` so it renders inside the existing `Errors (N):` box with zero UI changes.
+3. Do NOT touch `iib-loader.component.html`, any `.css` files, `app.module.ts`, `app-routing.module.ts`, or any auth/environment files.
