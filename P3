@@ -1,0 +1,5 @@
+In `src/app/components/iib-loader/iib-loader.component.ts` right above `// Presence checks` (around lines 360–405), inspect how `regVal` (and `hasReg`) is read from each Excel row.
+
+Currently, uploading a file with header `Vehicle Registration No` triggers `"Vehicle Registration No is required."` even on populated rows like `MH12A` and `MH12ABCD`, which means `regVal` is reading the wrong property key or header name.
+
+Fix ONLY the `regVal` extraction in `src/app/components/iib-loader/iib-loader.component.ts` so it reads the `Vehicle Registration No` column reliably (matching `'Vehicle Registration No'` as well as normalized/trimmed header variants), while keeping the existing required and `trimmedValue.length <= 5` checks intact. Do NOT modify any other files.
